@@ -1,0 +1,10 @@
+services:
+  job-ai-storage:
+    container_name: job-ai-storage
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    env_file:
+      - .env
+    ports: ["9000:9000", "9001:9001"]
+    volumes:
+      - ./minio-data:/data
